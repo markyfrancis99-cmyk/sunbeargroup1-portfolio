@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en"><head><script src="/_sdk/telemetry_sdk.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sun Bear at Matang | Captive Management e-Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest-shadow:#0E1F18;
+    --forest:#163828;
+    --forest-2:#1F4D38;
+    --forest-3:#2D6A4F;
+    --moss:#8FB996;
+    --amber:#E8A33D;
+    --amber-bright:#F4B860;
+    --paper:#F5F7F2;
+    --card:#FFFFFF;
+    --ink:#16241D;
+    --ink-soft:#4C5D52;
+    --line:#DBE4D7;
+    --rust:#B5502F;
+    --rust-soft:#F4E6DF;
+    --good:#2D6A4F;
+    --good-soft:#E4EFE7;
+    --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+    --font-body:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .eyebrow{
+    font-family:var(--font-body);
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--amber);
+  }
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.1;color:var(--ink)}
+  a{color:inherit}
+
+  /* ---------- Sun Bear signature ---------- */
+  .crescent{display:inline-block;flex:none}
+  .crescent svg{display:block}
+
+  /* ---------- Header / Nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(14,31,24,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(143,185,150,.18);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:.85rem 1.4rem;gap:1rem;
+  }
+  .brand{display:flex;align-items:center;gap:.6rem;cursor:pointer;background:none;border:0}
+  .brand .crescent svg{filter:drop-shadow(0 0 6px rgba(232,163,61,.5))}
+  .brand-text{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+  .brand-text b{font-family:var(--font-display);color:#F7F4EC;font-size:1.02rem;font-weight:600}
+  .brand-text span{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--moss)}
+  nav ul{list-style:none;display:flex;gap:.25rem;align-items:center;flex-wrap:wrap}
+  nav button.navlink{
+    background:none;border:0;cursor:pointer;
+    font-family:var(--font-body);font-size:.82rem;font-weight:500;
+    color:#C9D8CD;padding:.45rem .65rem;border-radius:7px;transition:.18s;
+  }
+  nav button.navlink:hover{color:#fff;background:rgba(143,185,150,.14)}
+  nav button.navlink.active{color:var(--forest-shadow);background:var(--amber)}
+  .menu-toggle{display:none;background:none;border:0;cursor:pointer;padding:.4rem}
+  .menu-toggle span{display:block;width:22px;height:2px;background:#E6EFE8;margin:4px 0;transition:.2s}
+
+  /* ---------- Page system ---------- */
+  main{min-height:70vh}
+  .page{display:none;animation:fade .5s ease both}
+  .page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:3.4rem 1.4rem}
+  .page-head{margin-bottom:2.2rem}
+  .page-head h2{font-size:2.5rem;margin:.5rem 0 .7rem}
+  .page-head p.lead{font-size:1.08rem;color:var(--ink-soft);max-width:60ch}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;background:var(--forest-shadow);color:#EAF1EA;overflow:hidden}
+  .hero-glow{
+    position:absolute;top:-220px;right:-160px;width:620px;height:620px;border-radius:50%;
+    background:radial-gradient(circle,rgba(232,163,61,.42),rgba(232,163,61,.08) 45%,transparent 68%);
+    pointer-events:none;
+  }
+  .hero-crescent{position:absolute;top:40px;right:60px;opacity:.9;filter:drop-shadow(0 0 30px rgba(244,184,96,.55))}
+  .hero-inner{max-width:var(--maxw);margin:0 auto;padding:5.5rem 1.4rem 4rem;position:relative;z-index:2}
+  .hero h1{color:#FBF8F0;font-size:clamp(2.6rem,6vw,4.3rem);font-weight:600;max-width:18ch}
+  .hero h1 em{font-style:italic;color:var(--amber-bright)}
+  .hero .sub{font-size:1.18rem;color:#C7D6C9;margin-top:1.1rem;max-width:54ch}
+  .hero .scope{
+    margin-top:1.6rem;display:inline-flex;align-items:center;gap:.6rem;
+    background:rgba(143,185,150,.12);border:1px solid rgba(143,185,150,.3);
+    padding:.55rem .95rem;border-radius:999px;font-size:.85rem;color:#D8E5DA;
+  }
+  .hero .scope b{color:var(--amber-bright);font-weight:600}
+  .cta-row{margin-top:2.2rem;display:flex;gap:.8rem;flex-wrap:wrap}
+  .btn{
+    font-family:var(--font-body);font-weight:600;font-size:.92rem;cursor:pointer;
+    padding:.8rem 1.4rem;border-radius:9px;border:0;transition:.2s;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;
+  }
+  .btn-primary{background:var(--amber);color:var(--forest-shadow)}
+  .btn-primary:hover{background:var(--amber-bright);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:#EAF1EA;border:1px solid rgba(143,185,150,.4)}
+  .btn-ghost:hover{background:rgba(143,185,150,.14)}
+
+  .credits{
+    border-top:1px solid rgba(143,185,150,.18);
+    background:rgba(0,0,0,.18);position:relative;z-index:2;
+  }
+  .credits-inner{max-width:var(--maxw);margin:0 auto;padding:1.6rem 1.4rem;display:flex;flex-wrap:wrap;gap:1.4rem 2.4rem;align-items:center}
+  .credits .label{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--moss);margin-bottom:.3rem}
+  .credits .members{color:#DCE7DE;font-size:.92rem}
+  .credits .course{color:#DCE7DE;font-size:.92rem}
+
+  /* ---------- Generic content blocks ---------- */
+  .grid{display:grid;gap:1.2rem}
+  .grid-2{grid-template-columns:1fr 1fr}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.5rem 1.6rem;
+    transition:.2s;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(22,40,29,.08)}
+  .card h3{font-size:1.18rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.55rem}
+  .card p{color:var(--ink-soft);font-size:.95rem}
+  .card .mini-crescent{flex:none}
+
+  .feature{display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:center}
+  .prose p{margin-bottom:1rem;color:var(--ink-soft)}
+  .prose p strong{color:var(--ink)}
+  .prose ul{margin:.4rem 0 1rem 1.1rem;color:var(--ink-soft)}
+  .prose ul li{margin-bottom:.4rem}
+
+  .statline{display:flex;gap:2rem;flex-wrap:wrap;margin-top:1.4rem}
+  .stat{min-width:120px}
+  .stat .num{font-family:var(--font-display);font-size:2.4rem;font-weight:600;color:var(--forest-2);line-height:1}
+  .stat .lab{font-size:.78rem;color:var(--ink-soft);margin-top:.35rem}
+
+  /* tags */
+  .tag{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:600;padding:.3rem .7rem;border-radius:999px}
+  .tag-good{background:var(--good-soft);color:var(--good)}
+  .tag-issue{background:var(--rust-soft);color:var(--rust)}
+
+  .finding{border-left:0;border:1px solid var(--line);border-radius:12px;padding:1.2rem 1.4rem;background:var(--card)}
+  .finding.good{background:var(--good-soft);border-color:#CBE0D1}
+  .finding.issue{background:var(--rust-soft);border-color:#EAD2C7}
+  .finding h4{font-family:var(--font-body);font-size:.98rem;font-weight:700;margin-bottom:.3rem;display:flex;gap:.5rem;align-items:center}
+  .finding.good h4{color:var(--good)}
+  .finding.issue h4{color:var(--rust)}
+  .finding p{font-size:.9rem;color:var(--ink-soft)}
+
+  /* comparison table */
+  .cmp{width:100%;border-collapse:collapse;margin-top:1.2rem;font-size:.92rem;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .cmp th,.cmp td{padding:.95rem 1.1rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  .cmp thead th{background:var(--forest);color:#EAF1EA;font-family:var(--font-body);font-weight:600;font-size:.82rem;letter-spacing:.04em}
+  .cmp thead th:first-child{background:var(--forest-shadow)}
+  .cmp tbody tr:last-child td{border-bottom:0}
+  .cmp td:first-child{font-weight:600;color:var(--ink);width:24%}
+  .cmp .mwc{color:var(--rust)}
+  .cmp .bsbcc{color:var(--good)}
+  .cmp tbody tr:nth-child(even){background:#FAFCF8}
+
+  /* recommendations */
+  .rec{display:flex;gap:1.1rem;padding:1.3rem 0;border-bottom:1px solid var(--line)}
+  .rec:last-child{border-bottom:0}
+  .rec .rnum{font-family:var(--font-display);font-size:1.7rem;font-weight:600;color:var(--amber);flex:none;width:2.2rem;line-height:1.1}
+  .rec h4{font-size:1.05rem;margin-bottom:.3rem}
+  .rec p{color:var(--ink-soft);font-size:.93rem}
+  .rec .basis{display:inline-block;margin-top:.5rem;font-size:.74rem;color:var(--forest-3);background:#EAF2EC;padding:.25rem .6rem;border-radius:6px;font-weight:600}
+
+  /* photo placeholders */
+  .photo-slot{
+    border:2px dashed rgba(232,163,61,.55);border-radius:14px;background:rgba(232,163,61,.06);
+    min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;
+    text-align:center;padding:1.4rem;color:var(--ink-soft);
+  }
+  .photo-slot .ps-label{font-weight:600;color:var(--forest-2);font-size:.92rem}
+  .photo-slot .ps-note{font-size:.76rem;color:var(--ink-soft)}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+
+  /* references */
+  .reflist{list-style:none;counter-reset:r}
+  .reflist li{counter-increment:r;padding:1rem 0 1rem 2.6rem;border-bottom:1px solid var(--line);position:relative;color:var(--ink-soft);font-size:.93rem}
+  .reflist li::before{content:counter(r);position:absolute;left:0;top:1rem;font-family:var(--font-display);font-weight:600;color:var(--amber);font-size:1.1rem}
+  .reflist li b{color:var(--ink)}
+  .reflist a{color:var(--forest-3);text-decoration:underline;word-break:break-word}
+  .note{background:#EAF2EC;border-radius:12px;padding:1.1rem 1.3rem;font-size:.88rem;color:var(--forest);margin-top:1.6rem}
+  .note b{color:var(--forest-shadow)}
+
+  /* footer */
+  footer{background:var(--forest-shadow);color:#A9BBAE;margin-top:2rem}
+  .foot-inner{max-width:var(--maxw);margin:0 auto;padding:2.2rem 1.4rem;display:flex;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;align-items:center}
+  .foot-inner b{color:#E6EFE8;font-family:var(--font-display);font-weight:600}
+  .foot-inner small{font-size:.78rem;line-height:1.5;display:block;color:#8DA293}
+
+  /* responsive */
+  @media(max-width:860px){
+    .feature{grid-template-columns:1fr;gap:1.4rem}
+    .grid-2,.grid-3,.gallery{grid-template-columns:1fr}
+    nav ul{
+      display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;
+      background:var(--forest-shadow);padding:.6rem 1rem 1rem;border-bottom:1px solid rgba(143,185,150,.2);gap:.15rem;
+    }
+    nav ul.open{display:flex}
+    nav button.navlink{width:100%;text-align:left;padding:.7rem .8rem}
+    .menu-toggle{display:block}
+    .hero-crescent{width:120px;top:24px;right:20px}
+    .page-head h2{font-size:2rem}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+<script src="/_sdk/resizing_sdk.js"></script></head>
+<body data-html-import-id="html-import-0" data-template-id="__page-root">
+
+<header data-html-import-id="html-import-1" data-template-id="header-0" class="canva-header" style="background: rgba(14, 31, 24, 0.92);">
+  <div class="nav-inner" data-html-import-id="html-import-2">
+    <button class="brand canva-button" onclick="go('home')" aria-label="Home" data-html-import-id="html-import-3" data-template-id="button-1" style="color: rgb(0, 0, 0);">
+      <span class="crescent" aria-hidden="true" data-html-import-id="html-import-4">
+        <svg width="30" height="30" viewBox="0 0 24 24" data-html-import-id="html-import-5">
+          <circle cx="6" cy="6" r="3.5" fill="#E8A33D"/>
+          <circle cx="18" cy="6" r="3.5" fill="#E8A33D"/>
+          <circle cx="12" cy="13" r="8.5" fill="#E8A33D"/>
+          <circle cx="12" cy="15" r="4" fill="#F4B860"/>
+          <circle cx="12" cy="14" r="1" fill="#16241D"/>
+        </svg>
+      </span>
+      <span class="brand-text canva-text" data-html-import-id="html-import-7" data-template-id="span-2" style="color: rgb(0, 0, 0);"><b data-html-import-id="html-import-8" data-template-id="b-3" class="canva-text" style="color: rgb(247, 244, 236); font-family: Fraunces; font-weight: 600; font-size: 16px;">Sun Bear · Matang</b><span data-html-import-id="html-import-9" data-template-id="span-4" class="canva-text" style="color: rgb(143, 185, 150); font-size: 10px;">STH3033 E-PORTFOLIO</span></span>
+    </button>
+    <nav data-html-import-id="html-import-10">
+      <button class="menu-toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')" data-html-import-id="html-import-11">
+        <span data-html-import-id="html-import-12" data-template-id="span-5" class="canva-text" style="background: rgb(230, 239, 232);"></span><span data-html-import-id="html-import-13" data-template-id="span-6" class="canva-text" style="background: rgb(230, 239, 232);"></span><span data-html-import-id="html-import-14" data-template-id="span-7" class="canva-text" style="background: rgb(230, 239, 232);"></span>
+      </button>
+      <ul id="menu" data-html-import-id="html-import-15">
+        <li data-html-import-id="html-import-16" data-template-id="li-8" class="canva-text" style="color: rgb(22, 36, 29);"><button class="navlink active canva-button" data-t="home" onclick="go('home')" data-html-import-id="html-import-17" data-template-id="button-9" style="background: rgb(232, 163, 61); color: rgb(14, 31, 24); font-family: Inter; font-weight: 500; font-size: 13px;">Home</button></li>
+        <li data-html-import-id="html-import-18" data-template-id="li-10" class="canva-text" style="color: rgb(22, 36, 29);"><button class="navlink canva-button" data-t="species" onclick="go('species')" data-html-import-id="html-import-19" data-template-id="button-11" style="color: rgb(201, 216, 205); font-family: Inter; font-weight: 500; font-size: 13px;">The Sun Bear</button></li>
+        <li data-html-import-id="html-import-20" data-template-id="li-12" class="canva-text" style="color: rgb(22, 36, 29);"><button class="navlink canva-button" data-t="study" onclick="go('study')" data-html-import-id="html-import-21" data-template-id="button-13" style="color: rgb(201, 216, 205); font-family: Inter; font-weight: 500; font-size: 13px;">The Study</button></li>
+        <li data-html-import-id="html-import-22" data-template-id="li-14" class="canva-text" style="color: rgb(22, 36, 29);"><button class="navlink canva-button" data-t="enclosure" onclick="go('enclosure')" data-html-import-id="html-import-23" data-template-id="button-15" style="color: rgb(201, 216, 205); font-family: Inter; font-weight: 500; font-size: 13px;">Enclosure</button></li>
+        <li data-html-import-id="html-import-24" data-template-id="li-16" class="canva-text" style="color: rgb(22, 36, 29);"><button class="navlink canva-button" data-t="enrichment" onclick="go('enrichment')" data-html-import-id="html-import-25" data-template-id="button-17" style="color: rgb(201, 216, 205); font-family: Inter; font-weight: 500; font-size: 13px;">Enrichment</button></li>
+        <li data-html-import-id="html-import-26" data-template-id="li-18" class="canva-text" style="color: rgb(22, 36, 29);"><button class="navlink canva-button" data-t="benchmark" onclick="go('benchmark')" data-html-import-id="html-import-27" data-template-id="button-19" style="color: rgb(201, 216, 205); font-family: Inter; font-weight: 500; font-size: 13px;">Benchmark</button></li>
+        <li data-html-import-id="html-import-28" data-template-id="li-20" class="canva-text" style="color: rgb(22, 36, 29);"><button class="navlink canva-button" data-t="findings" onclick="go('findings')" data-html-import-id="html-import-29" data-template-id="button-21" style="color: rgb(201, 216, 205); font-family: Inter; font-weight: 500; font-size: 13px;">Findings</button></li>
+        <li data-html-import-id="html-import-30" data-template-id="li-22" class="canva-text" style="color: rgb(22, 36, 29);"><button class="navlink canva-button" data-t="gallery" onclick="go('gallery')" data-html-import-id="html-import-31" data-template-id="button-23" style="color: rgb(201, 216, 205); font-family: Inter; font-weight: 500; font-size: 13px;">Gallery</button></li>
+        <li data-html-import-id="html-import-32" data-template-id="li-24" class="canva-text" style="color: rgb(22, 36, 29);"><button class="navlink canva-button" data-t="references" onclick="go('references')" data-html-import-id="html-import-33" data-template-id="button-25" style="color: rgb(201, 216, 205); font-family: Inter; font-weight: 500; font-size: 13px;">References</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main data-html-import-id="html-import-34">
+
+<section class="page active" id="home" data-html-import-id="html-import-35">
+  <div class="hero canva-container" data-html-import-id="html-import-36" data-template-id="div-26" style="background: rgb(14, 31, 24); color: rgb(234, 241, 234);">
+    <div class="hero-glow" data-html-import-id="html-import-37"></div>
+    <div class="hero-crescent crescent" aria-hidden="true" data-html-import-id="html-import-38">
+      <svg width="180" height="180" viewBox="0 0 24 24" data-html-import-id="html-import-39">
+        <circle cx="5" cy="6" r="3.5" fill="#F4B860"/>
+        <circle cx="19" cy="6" r="3.5" fill="#F4B860"/>
+        <circle cx="12" cy="13" r="9" fill="#F4B860"/>
+        <circle cx="12" cy="15" r="4.5" fill="#0E1F18"/>
+      </svg>
+    </div>
+    <div class="hero-inner" data-html-import-id="html-import-41">
+      <p class="eyebrow canva-text" data-html-import-id="html-import-42" data-template-id="p-27" style="color: rgb(232, 163, 61); font-family: Inter; font-weight: 600; font-size: 12px;">STH3033 · CAPTIVE ANIMAL MANAGEMENT</p>
+      <h1 data-html-import-id="html-import-43" data-template-id="h1-28" class="canva-text" style="color: rgb(251, 248, 240); font-family: Fraunces; font-weight: 600; font-size: 69px;"><canva-inline-text data-template-id="canva-inline-text-29" class="canva-text" style="color: rgb(251, 248, 240); font-family: Fraunces; font-weight: 600; font-size: 69px;">Caring for the </canva-inline-text><em data-html-import-id="html-import-44" data-template-id="em-30" class="canva-text" style="color: rgb(244, 184, 96); font-style: italic;">Sun Bear</em><canva-inline-text data-template-id="canva-inline-text-31" class="canva-text" style="color: rgb(251, 248, 240); font-family: Fraunces; font-weight: 600; font-size: 69px;"> in captivity</canva-inline-text></h1>
+      <p class="sub canva-text" data-html-import-id="html-import-45" data-template-id="p-32" style="color: rgb(199, 214, 201); font-size: 19px;"><canva-inline-text data-template-id="canva-inline-text-33" class="canva-text" style="color: rgb(199, 214, 201); font-size: 19px;">A welfare study of enclosure design and physical enrichment for the Malayan sun bear (</canva-inline-text><em data-html-import-id="html-import-46" data-template-id="em-34" class="canva-text" style="color: rgb(199, 214, 201);">Helarctos malayanus</em><canva-inline-text data-template-id="canva-inline-text-35" class="canva-text" style="color: rgb(199, 214, 201); font-size: 19px;">) at Matang Wildlife Centre, Sarawak.</canva-inline-text></p>
+      <div class="scope canva-container" data-html-import-id="html-import-47" data-template-id="div-36" style="background: rgba(143, 185, 150, 0.12); color: rgb(216, 229, 218); font-size: 14px;"><canva-inline-text data-template-id="canva-inline-text-37" class="canva-text" style="color: rgb(216, 229, 218); font-size: 14px;">Focus area:</canva-inline-text><b data-html-import-id="html-import-48" data-template-id="b-38" class="canva-text" style="color: rgb(244, 184, 96); font-weight: 600;">Enclosure design &amp; physical enrichment</b></div>
+      <div class="cta-row" data-html-import-id="html-import-49">
+        <button class="btn btn-primary canva-button" onclick="go('species')" data-html-import-id="html-import-50" data-template-id="button-39" style="background: rgb(232, 163, 61); color: rgb(14, 31, 24); font-family: Inter; font-weight: 600; font-size: 15px;">Start the tour →</button>
+        <button class="btn btn-ghost canva-button" onclick="go('findings')" data-html-import-id="html-import-51" data-template-id="button-40" style="color: rgb(234, 241, 234); font-family: Inter; font-weight: 600; font-size: 15px;">Jump to findings</button>
+      </div>
+    </div>
+    <div class="credits canva-container" data-html-import-id="html-import-52" data-template-id="div-41" style="background: rgba(0, 0, 0, 0.18);">
+      <div class="credits-inner" data-html-import-id="html-import-53">
+        <div data-html-import-id="html-import-54">
+          <div class="label canva-container" data-html-import-id="html-import-55" data-template-id="div-42" style="color: rgb(143, 185, 150); font-size: 11px;">Prepared by</div>
+          <div class="members canva-container" data-html-import-id="html-import-56" data-template-id="div-43" style="color: rgb(220, 231, 222); font-size: 15px;">[Member 1] · [Member 2] · [Member 3] · [Member 4] · [Member 5] · [Member 6]</div>
+        </div>
+        <div data-html-import-id="html-import-57">
+          <div class="label canva-container" data-html-import-id="html-import-58" data-template-id="div-44" style="color: rgb(143, 185, 150); font-size: 11px;">Course</div>
+          <div class="course canva-container" data-html-import-id="html-import-59" data-template-id="div-45" style="color: rgb(220, 231, 222); font-size: 15px;">STH3033 Captive Animal Management — FRST, UNIMAS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" data-html-import-id="html-import-60">
+    <div class="grid grid-3" data-html-import-id="html-import-61">
+      <div class="card canva-container" data-html-import-id="html-import-62" data-template-id="div-46" style="background: rgb(255, 255, 255);">
+        <h3 data-html-import-id="html-import-63" data-template-id="h3-47" class="canva-text" style="color: rgb(22, 36, 29); font-family: Fraunces; font-weight: 600; font-size: 19px;">
+          <span class="mini-crescent crescent" data-html-import-id="html-import-64">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <circle cx="6" cy="6" r="3.5" fill="#E8A33D"/><circle cx="18" cy="6" r="3.5" fill="#E8A33D"/><circle cx="12" cy="13" r="8.5" fill="#E8A33D"/><circle cx="12" cy="15" r="4" fill="#F4B860"/>
+            </svg>
+          </span>
+          <canva-inline-text data-template-id="canva-inline-text-48" class="canva-text" style="color: rgb(22, 36, 29); font-family: Fraunces; font-weight: 600; font-size: 19px;">The species</canva-inline-text>
+        </h3>
+        <p data-html-import-id="html-import-67" data-template-id="p-49" class="canva-text" style="color: rgb(76, 93, 82); font-size: 15px;">The world's smallest bear — arboreal, highly active, and surprisingly demanding to house well.</p>
+      </div>
+      <div class="card canva-container" data-html-import-id="html-import-68" data-template-id="div-50" style="background: rgb(255, 255, 255);">
+        <h3 data-html-import-id="html-import-69" data-template-id="h3-51" class="canva-text" style="color: rgb(22, 36, 29); font-family: Fraunces; font-weight: 600; font-size: 19px;">
+          <span class="mini-crescent crescent" data-html-import-id="html-import-70">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <circle cx="6" cy="6" r="3.5" fill="#E8A33D"/><circle cx="18" cy="6" r="3.5" fill="#E8A33D"/><circle cx="12" cy="13" r="8.5" fill="#E8A33D"/><circle cx="12" cy="15" r="4" fill="#F4B860"/>
+            </svg>
+          </span>
+          <canva-inline-text data-template-id="canva-inline-text-52" class="canva-text" style="color: rgb(22, 36, 29); font-family: Fraunces; font-weight: 600; font-size: 19px;">The site</canva-inline-text>
+        </h3>
+        <p data-html-import-id="html-import-73" data-template-id="p-53" class="canva-text" style="color: rgb(76, 93, 82); font-size: 15px;">Matang Wildlife Centre houses rescued sun bears. We assessed how their enclosures meet welfare needs.</p>
+      </div>
+      <div class="card canva-container" data-html-import-id="html-import-74" data-template-id="div-54" style="background: rgb(255, 255, 255);">
+        <h3 data-html-import-id="html-import-75" data-template-id="h3-55" class="canva-text" style="color: rgb(22, 36, 29); font-family: Fraunces; font-weight: 600; font-size: 19px;">
+          <span class="mini-crescent crescent" data-html-import-id="html-import-76">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <circle cx="6" cy="6" r="3.5" fill="#E8A33D"/><circle cx="18" cy="6" r="3.5" fill="#E8A33D"/><circle cx="12" cy="13" r="8.5" fill="#E8A33D"/><circle cx="12" cy="15" r="4" fill="#F4B860"/>
+            </svg>
+          </span>
+          <canva-inline-text data-template-id="canva-inline-text-56" class="canva-text" style="color: rgb(22, 36, 29); font-family: Fraunces; font-weight: 600; font-size: 19px;">The benchmark</canva-inline-text>
+        </h3>
+        <p data-html-import-id="html-import-79" data-template-id="p-57" class="canva-text" style="color: rgb(76, 93, 82); font-size: 15px;">We compared MWC against BSBCC Sepilok — the world's only dedicated sun bear centre.</p>
+      </div>
+    </div>
+    <div class="note canva-container" style="margin-top: 1.8rem; background: rgb(234, 242, 236); color: rgb(22, 56, 40); font-size: 14px;" data-html-import-id="html-import-80" data-template-id="div-58"><b data-html-import-id="html-import-81" data-template-id="b-59" class="canva-text" style="color: rgb(14, 31, 24);">How to use this site:</b><canva-inline-text data-template-id="canva-inline-text-60" class="canva-text" style="color: rgb(22, 56, 40); font-size: 14px;"> use the menu above to move through the study — from the species and the site, to our enclosure and enrichment observations, the BSBCC comparison, and our recommendations for the Matang Wildlife Centre Management.</canva-inline-text></div>
+  </div>
+</section>
+
+<section class="page" id="species" data-html-import-id="html-import-82">
+  <div class="wrap" data-html-import-id="html-import-83">
+    <div class="page-head" data-html-import-id="html-import-84">
+      <p class="eyebrow canva-text" data-html-import-id="html-import-85" data-template-id="p-61" style="color: rgb(232, 163, 61); font-family: Inter; font-weight: 600; font-size: 12px;">Background</p>
+      <h2 data-html-import-id="html-import-86" data-template-id="h2-62" class="canva-text" style="color: rgb(22, 36, 29); font-family: Fraunces; font-weight: 600; font-size: 40px;">The Malayan Sun Bear</h2>
+      <p class="lead canva-text" data-html-import-id="html-import-87" data-template-id="p-63" style="color: rgb(76, 93, 82); font-size: 17px;"><em data-html-import-id="html-import-88" data-template-id="em-64" class="canva-text" style="color: rgb(76, 93, 82);">Helarctos malayanus</em><canva-inline-text data-template-id="canva-inline-text-65" class="canva-text" style="color: rgb(76, 93, 82); font-size: 17px;"> — the smallest bear on Earth, and one of the hardest to keep well in captivity.</canva-inline-text></p>
+    </div>
+    <div class="feature" data-html-import-id="html-import-89">
+      <div class="prose" data-html-import-id="html-import-90">
+        <p data-html-import-id="html-import-91" data-template-id="p-66" class="canva-text" style="color: rgb(76, 93, 82);">The sun bear is named for the pale golden-to-cream crescent on its chest. Found only in the forests of Southeast Asia, it is a small, powerfully built bear with long curved claws and an exceptionally long tongue — tools for an active, food-seeking life in the trees.</p>
+        <p data-html-import-id="html-import-92" data-template-id="p-67" class="canva-text" style="color: rgb(76, 93, 82);"><canva-inline-text data-template-id="canva-inline-text-68" class="canva-text" style="color: rgb(76, 93, 82);">Crucially for captive care, sun bears are </canva-inline-text><strong data-html-import-id="html-import-93" data-template-id="strong-69" class="canva-text" style="color: rgb(22, 36, 29);">highly arboreal and active</strong><canva-inline-text data-template-id="canva-inline-text-70" class="canva-text" style="color: rgb(76, 93, 82);">. In the wild they spend their days climbing, tearing into wood for insects and honey, foraging widely, and building nests in the canopy. An enclosure that does not let a sun bear climb, forage, and rest off the ground denies its most basic behaviours.</canva-inline-text></p>
+        <p data-html-import-id="html-import-94" data-template-id="p-71" class="canva-text" style="color: rgb(76, 93, 82);"><canva-inline-text data-template-id="canva-inline-text-72" class="canva-text" style="color: rgb(76, 93, 82);">The species is </canva-inline-text><strong data-html-import-id="html-import-95" data-template-id="strong-73" class="canva-text" style="color: rgb(22, 36, 29);">threatened</strong><canva-inline-text data-template-id="canva-inline-text-74" class="canva-text" style="color: rgb(76, 93, 82);"> by deforestation, poaching for bile and body parts, and the illegal pet trade, and is legally protected in Sarawak. That makes responsible captive management — at rescue and rehabilitation centres like Matang — a real conservation responsibility, not just animal husbandry.</canva-inline-text></p>
+      </div>
+      <div data-html-import-id="html-import-96">
+        <div class="card canva-container" style="background: rgb(228, 239, 231); border-color: rgb(203, 224, 209);" data-html-import-id="html-import-97" data-template-id="div-75">
+          <h3 data-html-import-id="html-import-98" data-template-id="h3-76" class="canva-text" style="color: rgb(22, 36, 29); font-family: Fraunces; font-weight: 600; font-size: 19px;">Why housing them is hard</h3>
+          <ul class="prose" style="margin-top:.6rem" data-html-import-id="html-import-99">
+            <li data-html-import-id="html-import-100" data-template-id="li-77" class="canva-text" style="color: rgb(22, 36, 29);"><strong data-html-import-id="html-import-101" data-template-id="strong-78" class="canva-text" style="color: rgb(22, 36, 29);">Needs height:</strong><canva-inline-text data-template-id="canva-inline-text-79" class="canva-text" style="color: rgb(22, 36, 29);"> climbing structures and elevated resting are essential, not optional.</canva-inline-text></li>
+            <li data-html-import-id="html-import-102" data-template-id="li-80" class="canva-text" style="color: rgb(22, 36, 29);"><strong data-html-import-id="html-import-103" data-template-id="strong-81" class="canva-text" style="color: rgb(22, 36, 29);">Needs to forage:</strong><canva-inline-text data-template-id="canva-inline-text-82" class="canva-text" style="color: rgb(22, 36, 29);"> food handed over in a bowl removes their main daily activity.</canva-inline-text></li>
+            <li data-html-import-id="html-import-104" data-template-id="li-83" class="canva-text" style="color: rgb(22, 36, 29);"><strong data-html-import-id="html-import-105" data-template-id="strong-84" class="canva-text" style="color: rgb(22, 36, 29);">Bored easily:</strong><canva-inline-text data-template-id="canva-inline-text-85" class="canva-text" style="color: rgb(22, 36, 29);"> under-stimulated bears develop </canva-inline-text><em data-html-import-id="html-import-106" data-template-id="em-86" class="canva-text" style="color: rgb(22, 36, 29);">stereotypic behaviour</em><canva-inline-text data-template-id="canva-inline-text-87" class="canva-text" style="color: rgb(22, 36, 29);"> such as pacing.</canva-inline-text></li>
+            <li data-html-import-id="html-import-107" data-template-id="li-88" class="canva-text" style="color: rgb(22, 36, 29);"><strong data-html-import-id="html-import-108" data-template-id="strong-89" class="canva-text" style="color: rgb(22, 36, 29);">Tropical, but heat-sensitive:</strong><canva-inline-text data-template-id="canva-inline-text-90" class="canva-text" style="color: rgb(22, 36, 29);"> they rely on shade and water to stay comfortable.</canva-inline-text></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="statline" data-html-import-id="html-import-109">
+      <div class="stat" data-html-import-id="html-import-110"><div class="num canva-container" data-html-import-id="html-import-111" data-template-id="div-91" style="color: rgb(31, 77, 56); font-family: Fraunces; font-weight: 600; font-size: 38px;">~1.4 m</div><div class="lab canva-container" data-html-import-id="html-import-112" data-template-id="div-92" style="color: rgb(76, 93, 82); font-size: 12px;">Body length — smallest of all bears</div></div>
+      <div class="stat" data-html-import-id="html-import-113"><div class="num canva-container" data-html-import-id="html-import-114" data-template-id="div-93" style="color: rgb(31, 77, 56); font-family: Fraunces; font-weight: 600; font-size: 38px;">25 cm</div><div class="lab canva-container" data-html-import-id="html-import-115" data-template-id="div-94" style="color: rgb(76, 93, 82); font-size: 12px;">Tongue, for extracting honey &amp; insects</div></div>
+      <div class="stat" data-html-import-id="html-import-116"><div class="num canva-container" data-html-import-id="html-import-117" data-template-id="div-95" style="color: rgb(31, 77, 56); font-family: Fraunces; font-weight: 600; font-size: 38px;">Arboreal</div><div class="lab canva-container" data-html-import-id="html-import-118" data-template-id="div-96" style="color: rgb(76, 93, 82); font-size: 12px;">Climbs &amp; nests above ground daily</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="study" data-html-import-id="html-import-119">
+  <div class="wrap" data-html-import-id="html-import-120">
+    <div class="page-head" data-html-import-id="html-import-121">
+      <p class="eyebrow canva-text" data-html-import-id="html-import-122" data-template-id="p-97" style="color: rgb(232, 163, 61); font-family: Inter; font-weight: 600; font-size: 12px;">Site &amp; method</p>
+      <h2 data-html-import-id="html-import-123" data-template-id="h2-98" class="canva-text" style="color: rgb(22, 36, 29); font-family: Fraunces; font-weight: 600; font-size: 40px;">Matang Wildlife Centre &amp; Our Study</h2>
+      <p class="lead canva-text" data-html-import-id="html-import-124" data-template-id="p-99" style="color: rgb(76, 93, 82); font-size: 17px;">Where we observed, what we looked at, and how we recorded it.</p>
+    </div>
+    <div class="feature" data-html-import-id="html-import-125">
+      <div class="prose" data-html-import-id="html-import-126">
+        <p data-html-import-id="html-import-127" data-template-id="p-100" class="canva-text" style="color: rgb(76, 93, 82);"><strong data-html-import-id="html-import-128" data-template-id="strong-101" class="canva-text" style="color: rgb(22, 36, 29);">Matang Wildlife Centre (MWC)</strong><canva-inline-text data-template-id="canva-inline-text-102" class="canva-text" style="color: rgb(76, 93, 82);">, within Kubah National Park near Kuching, is a rescue and rehabilitation centre managed by Sarawak Forestry Corporation. Among its residents are rescued Malayan sun bears housed in several enclosures, which were the focus of this study.</canva-inline-text></p>
+        <p data-html-import-id="html-import-129" data-template-id="p-103" class="canva-text" style="color: rgb(76, 93, 82);"><strong data-html-import-id="html-import-130" data-template-id="strong-104" class="canva-text" style="color: rgb(22, 36, 29);">Our scope.</strong><canva-inline-text data-template-id="canva-inline-text-105" class="canva-text" style="color: rgb(76, 93, 82);"> Captive management covers many areas — reproduction, nutrition, health, and enclosure management. For this project we focused on a single area in depth: </canva-inline-text><strong data-html-import-id="html-import-131" data-template-id="strong-106" class="canva-text" style="color: rgb(22, 36, 29);">enclosure design &amp; management, including physical enrichment</strong><canva-inline-text data-template-id="canva-inline-text-107" class="canva-text" style="color: rgb(76, 93, 82);">. This lets us assess welfare through the part of the bears' world they live in every hour of every day.</canva-inline-text></p>
+        <p data-html-import-id="html-import-132" data-template-id="p-108" class="canva-text" style="color: rgb(76, 93, 82);"><strong data-html-import-id="html-import-133" data-template-id="strong-109" class="canva-text" style="color: rgb(22, 36, 29);">How we recorded it.</strong><canva-inline-text data-template-id="canva-inline-text-110" class="canva-text" style="color: rgb(76, 93, 82);"> We carried out direct observation of the sun bear enclosures and individuals, noting enclosure condition, design and use of space, safety and escape prevention, shelter and weather protection, the enrichment provided, and any behaviour that signalled stress or comfort.</canva-inline-text></p>
+      </div>
+      <div data-html-import-id="html-import-134">
+        <div class="photo-slot canva-container" data-html-import-id="html-import-135" data-template-id="div-111" style="background: rgba(232, 163, 61, 0.06); color: rgb(76, 93, 82);">
+          <span class="crescent" data-html-import-id="html-import-136">
+            <svg width="34" height="34" viewBox="0 0 24 24">
+              <circle cx="6" cy="6" r="3.5" fill="#E8A33D"/><circle cx="18" cy="6" r="3.5" fill="#E8A33D"/><circle cx="12" cy="13" r="8.5" fill="#E8A33D"/><circle cx="12" cy="15" r="4" fill="#F4B860"/>
+            </svg>
+          </span>
+          <div class="ps-label canva-container" data-html-import-id="html-import-139" data-template-id="div-112" style="color: rgb(31, 77, 56); font-weight: 600; font-size: 15px;">Add photo: MWC sun bear enclosure</div>
+          <div class="ps-note canva-container" data-html-import-id="html-import-140" data-template-id="div-113" style="color: rgb(76, 93, 82); font-size: 12px;">Drop in a wide shot of the enclosure here</div>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-2" style="margin-top:1.8rem" data-html-import-id="html-import-141">
+      <div class="card canva-container" data-html-import-id="html-import-142" data-template-id="div-114" style="background: rgb(255, 255, 255);"><h3 data-html-import-id="html-import-143" data-template-id="h3-115" class="canva-text" style="color: rgb(22, 36, 29); font-family: Fraunces; font-weight: 600; font-size: 19px;">What we assessed</h3><ul class="prose" style="margin-top:.5rem" data-html-import-id="html-import-144"><li data-html-import-id="html-import-145" data-template-id="li-116" class="canva-text" style="color: rgb(22, 36, 29);">Enclosure condition &amp; maintenance</li><li data-html-import-id="html-import-146" data-template-id="li-117" class="canva-text" style="color: rgb(22, 36, 29);">Space and design for natural behaviour</li><li data-html-import-id="html-import-147" data-template-id="li-118" class="canva-text" style="color: rgb(22, 36, 29);">Safety &amp; escape prevention</li><li data-html-import-id="html-import-148" data-template-id="li-119" class="canva-text" style="color: rgb(22, 36, 29);">Shelter &amp; weather protection</li><li data-html-import-id="html-import-149" data-template-id="li-120" class="canva-text" style="color: rgb(22, 36, 29);">Physical enrichment provided</li><li data-html-import-id="html-import-150" data-template-id="li-121" class="canva-text" style="color: rgb(22, 36, 29);">Behavioural indicators of welfare</li></ul></div>
+      <div class="card canva-container" data-html-import-id="html-import-151" data-template-id="div-122" style="background: rgb(255, 255, 255);"><h3 data-html-import-id="html-import-152" data-template-id="h3-123" class="canva-text" style="color: rgb(22, 36, 29); font-family: Fraunces; font-weight: 600; font-size: 19px;">Why it matters</h3><p data-html-import-id="html-import-153" data-template-id="p-124" class="canva-text" style="color: rgb(76, 93, 82); font-size: 15px;"><canva-inline-text data-template-id="canva-inline-text-125" class="canva-text" style="color: rgb(76, 93, 82); font-size: 15px;">Enclosure design and enrichment are the most direct, controllable levers a centre has over daily welfare. Small, practical changes here can move an animal from merely </canva-inline-text><em data-html-import-id="html-import-154" data-template-id="em-126" class="canva-text" style="color: rgb(76, 93, 82);">surviving</em><canva-inline-text data-template-id="canva-inline-text-127" class="canva-text" style="color: rgb(76, 93, 82); font-size: 15px;"> to genuinely </canva-inline-text><em data-html-import-id="html-import-155" data-template-id="em-128" class="canva-text" style="color: rgb(76, 93, 82);">thriving</em><canva-inline-text data-template-id="canva-inline-text-129" class="canva-text" style="color: rgb(76, 93, 82); font-size: 15px;"> — and that is exactly what the recommendations in this study target.</canva-inline-text></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="enclosure" data-html-import-id="html-import-156">
+  <div class="wrap" data-html-import-id="html-import-157">
+    <div class="page-head" data-html-import-id="html-import-158">
+      <p class="eyebrow canva-text" data-html-import-id="html-import-159" data-template-id="p-130" style="color: rgb(232, 163, 61); font-family: Inter; font-weight: 600; font-size: 12px;">Observation · Part 1</p>
+      <h2 data-html-import-id="html-import-160" data-template-id="h2-131" class="canva-text" style="color: rgb(22, 36, 29); font-family: Fraunces; font-weight: 600; font-size: 40px;">Enclosure Design &amp; Management</h2>
+      <p class="lead canva-text" data-html-import-id="html-import-161" data-template-id="p-132" style="color: rgb(76, 93, 82); font-size: 17px;">Overall, the enclosures are secure and well-kept — with a few design gaps that affect welfare.</p>
+    </div>
+
+    <div class="grid grid-2" data-html-import-id="html-import-162">
+      <div class="finding good canva-container" data-html-import-id="html-import-163" data-template-id="div-133" style="background: rgb(228, 239, 231);"><h4 data-html-import-id="html-import-164" data-template-id="h4-134" class="canva-text" style="color: rgb(45, 106, 79); font-family: Inter; font-weight: 700; font-size: 16px;"><span class="tag tag-good canva-text" data-html-import-id="html-import-165" data-template-id="span-135" style="background: rgb(228, 239, 231); color: rgb(45, 106, 79); font-weight: 600; font-size: 12px;">Strength</span></h4><p data-html-import-id="html-import-166" data-template-id="p-136" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"><strong data-html-import-id="html-import-167" data-template-id="strong-137" class="canva-text" style="color: rgb(76, 93, 82);">Good overall condition.</strong><canva-inline-text data-template-id="canva-inline-text-138" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"> Enclosures are generally in good to very good condition, well-maintained, and regularly checked by keepers.</canva-inline-text></p></div>
+      <div class="finding good canva-container" data-html-import-id="html-import-168" data-template-id="div-139" style="background: rgb(228, 239, 231);"><h4 data-html-import-id="html-import-169" data-template-id="h4-140" class="canva-text" style="color: rgb(45, 106, 79); font-family: Inter; font-weight: 700; font-size: 16px;"><span class="tag tag-good canva-text" data-html-import-id="html-import-170" data-template-id="span-141" style="background: rgb(228, 239, 231); color: rgb(45, 106, 79); font-weight: 600; font-size: 12px;">Strength</span></h4><p data-html-import-id="html-import-171" data-template-id="p-142" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"><strong data-html-import-id="html-import-172" data-template-id="strong-143" class="canva-text" style="color: rgb(76, 93, 82);">Adequate space.</strong><canva-inline-text data-template-id="canva-inline-text-144" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"> There is enough room for the bears to move and perform a range of natural behaviours.</canva-inline-text></p></div>
+      <div class="finding good canva-container" data-html-import-id="html-import-173" data-template-id="div-145" style="background: rgb(228, 239, 231);"><h4 data-html-import-id="html-import-174" data-template-id="h4-146" class="canva-text" style="color: rgb(45, 106, 79); font-family: Inter; font-weight: 700; font-size: 16px;"><span class="tag tag-good canva-text" data-html-import-id="html-import-175" data-template-id="span-147" style="background: rgb(228, 239, 231); color: rgb(45, 106, 79); font-weight: 600; font-size: 12px;">Strength</span></h4><p data-html-import-id="html-import-176" data-template-id="p-148" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"><strong data-html-import-id="html-import-177" data-template-id="strong-149" class="canva-text" style="color: rgb(76, 93, 82);">Strong safety &amp; security.</strong><canva-inline-text data-template-id="canva-inline-text-150" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"> Enclosures are well protected from predators and disturbance, with strong escape-prevention measures — regular inspection and intact walls.</canva-inline-text></p></div>
+      <div class="finding good canva-container" data-html-import-id="html-import-178" data-template-id="div-151" style="background: rgb(228, 239, 231);"><h4 data-html-import-id="html-import-179" data-template-id="h4-152" class="canva-text" style="color: rgb(45, 106, 79); font-family: Inter; font-weight: 700; font-size: 16px;"><span class="tag tag-good canva-text" data-html-import-id="html-import-180" data-template-id="span-153" style="background: rgb(228, 239, 231); color: rgb(45, 106, 79); font-weight: 600; font-size: 12px;">Strength</span></h4><p data-html-import-id="html-import-181" data-template-id="p-154" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"><strong data-html-import-id="html-import-182" data-template-id="strong-155" class="canva-text" style="color: rgb(76, 93, 82);">Resting dens provided.</strong><canva-inline-text data-template-id="canva-inline-text-156" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"> Adequate sleeping and resting areas (dens) are available for the bears.</canva-inline-text></p></div>
+      <div class="finding issue canva-container" data-html-import-id="html-import-183" data-template-id="div-157" style="background: rgb(244, 230, 223);"><h4 data-html-import-id="html-import-184" data-template-id="h4-158" class="canva-text" style="color: rgb(181, 80, 47); font-family: Inter; font-weight: 700; font-size: 16px;"><span class="tag tag-issue canva-text" data-html-import-id="html-import-185" data-template-id="span-159" style="background: rgb(244, 230, 223); color: rgb(181, 80, 47); font-weight: 600; font-size: 12px;">Gap</span></h4><p data-html-import-id="html-import-186" data-template-id="p-160" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"><strong data-html-import-id="html-import-187" data-template-id="strong-161" class="canva-text" style="color: rgb(76, 93, 82);">Limited natural design.</strong><canva-inline-text data-template-id="canva-inline-text-162" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"> Only one enclosure fully mimics a natural habitat; the others rely on artificial, hut-like shelters rather than naturalistic features.</canva-inline-text></p></div>
+      <div class="finding issue canva-container" data-html-import-id="html-import-188" data-template-id="div-163" style="background: rgb(244, 230, 223);"><h4 data-html-import-id="html-import-189" data-template-id="h4-164" class="canva-text" style="color: rgb(181, 80, 47); font-family: Inter; font-weight: 700; font-size: 16px;"><span class="tag tag-issue canva-text" data-html-import-id="html-import-190" data-template-id="span-165" style="background: rgb(244, 230, 223); color: rgb(181, 80, 47); font-weight: 600; font-size: 12px;">Gap</span></h4><p data-html-import-id="html-import-191" data-template-id="p-166" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"><strong data-html-import-id="html-import-192" data-template-id="strong-167" class="canva-text" style="color: rgb(76, 93, 82);">Insufficient shade.</strong><canva-inline-text data-template-id="canva-inline-text-168" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"> Some enclosures lack shade and are too exposed to direct sunlight, leaving bears without enough cool retreat.</canva-inline-text></p></div>
+    </div>
+
+    <div class="note canva-container" data-html-import-id="html-import-193" data-template-id="div-169" style="background: rgb(234, 242, 236); color: rgb(22, 56, 40); font-size: 14px;"><b data-html-import-id="html-import-194" data-template-id="b-170" class="canva-text" style="color: rgb(14, 31, 24);">Reading the pattern:</b><canva-inline-text data-template-id="canva-inline-text-171" class="canva-text" style="color: rgb(22, 56, 40); font-size: 14px;"> the bones of good husbandry are here — secure, clean, maintained, with space and dens. The weaknesses are about </canva-inline-text><b data-html-import-id="html-import-195" data-template-id="b-172" class="canva-text" style="color: rgb(14, 31, 24);">enrichment of the environment</b><canva-inline-text data-template-id="canva-inline-text-173" class="canva-text" style="color: rgb(22, 56, 40); font-size: 14px;">: making the space more natural, and protecting bears from heat. These are fixable design choices, not structural failures.</canva-inline-text></div>
+  </div>
+</section>
+
+<section class="page" id="enrichment" data-html-import-id="html-import-196">
+  <div class="wrap" data-html-import-id="html-import-197">
+    <div class="page-head" data-html-import-id="html-import-198">
+      <p class="eyebrow canva-text" data-html-import-id="html-import-199" data-template-id="p-174" style="color: rgb(232, 163, 61); font-family: Inter; font-weight: 600; font-size: 12px;">Observation · Part 2</p>
+      <h2 data-html-import-id="html-import-200" data-template-id="h2-175" class="canva-text" style="color: rgb(22, 36, 29); font-family: Fraunces; font-weight: 600; font-size: 40px;">Physical Enrichment &amp; Animal Condition</h2>
+      <p class="lead canva-text" data-html-import-id="html-import-201" data-template-id="p-176" style="color: rgb(76, 93, 82); font-size: 17px;">A good variety of enrichment is provided — but maintenance gaps and a clean-water shortage are taking a toll.</p>
+    </div>
+
+    <div class="feature" data-html-import-id="html-import-202">
+      <div data-html-import-id="html-import-203">
+        <div class="grid" style="gap:1rem" data-html-import-id="html-import-204">
+          <div class="finding good canva-container" data-html-import-id="html-import-205" data-template-id="div-177" style="background: rgb(228, 239, 231);"><h4 data-html-import-id="html-import-206" data-template-id="h4-178" class="canva-text" style="color: rgb(45, 106, 79); font-family: Inter; font-weight: 700; font-size: 16px;"><span class="tag tag-good canva-text" data-html-import-id="html-import-207" data-template-id="span-179" style="background: rgb(228, 239, 231); color: rgb(45, 106, 79); font-weight: 600; font-size: 12px;">Strength</span></h4><p data-html-import-id="html-import-208" data-template-id="p-180" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"><strong data-html-import-id="html-import-209" data-template-id="strong-181" class="canva-text" style="color: rgb(76, 93, 82);">Good enrichment variety.</strong><canva-inline-text data-template-id="canva-inline-text-182" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"> A good range of enrichment items is provided to the bears across the enclosures.</canva-inline-text></p></div>
+          <div class="finding good canva-container" data-html-import-id="html-import-210" data-template-id="div-183" style="background: rgb(228, 239, 231);"><h4 data-html-import-id="html-import-211" data-template-id="h4-184" class="canva-text" style="color: rgb(45, 106, 79); font-family: Inter; font-weight: 700; font-size: 16px;"><span class="tag tag-good canva-text" data-html-import-id="html-import-212" data-template-id="span-185" style="background: rgb(228, 239, 231); color: rgb(45, 106, 79); font-weight: 600; font-size: 12px;">Strength</span></h4><p data-html-import-id="html-import-213" data-template-id="p-186" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"><strong data-html-import-id="html-import-214" data-template-id="strong-187" class="canva-text" style="color: rgb(76, 93, 82);">Mostly healthy animals.</strong><canva-inline-text data-template-id="canva-inline-text-188" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"> Most sun bears appear healthy and comfortable, and food quality is acceptable (mainly fruits).</canva-inline-text></p></div>
+          <div class="finding issue canva-container" data-html-import-id="html-import-215" data-template-id="div-189" style="background: rgb(244, 230, 223);"><h4 data-html-import-id="html-import-216" data-template-id="h4-190" class="canva-text" style="color: rgb(181, 80, 47); font-family: Inter; font-weight: 700; font-size: 16px;"><span class="tag tag-issue canva-text" data-html-import-id="html-import-217" data-template-id="span-191" style="background: rgb(244, 230, 223); color: rgb(181, 80, 47); font-weight: 600; font-size: 12px;">Major gap</span></h4><p data-html-import-id="html-import-218" data-template-id="p-192" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"><strong data-html-import-id="html-import-219" data-template-id="strong-193" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;">Lack of clean water.</strong><canva-inline-text data-template-id="canva-inline-text-194" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"> The most serious weakness — clean drinking and bathing water is lacking across the enclosures, and one enclosure had no water source at all.</canva-inline-text></p></div>
+          <div class="finding issue canva-container" data-html-import-id="html-import-220" data-template-id="div-195" style="background: rgb(244, 230, 223);"><h4 data-html-import-id="html-import-221" data-template-id="h4-196" class="canva-text" style="color: rgb(181, 80, 47); font-family: Inter; font-weight: 700; font-size: 16px;"><span class="tag tag-issue canva-text" data-html-import-id="html-import-222" data-template-id="span-197" style="background: rgb(244, 230, 223); color: rgb(181, 80, 47); font-weight: 600; font-size: 12px;">Gap</span></h4><p data-html-import-id="html-import-223" data-template-id="p-198" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"><strong data-html-import-id="html-import-224" data-template-id="strong-199" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;">Algae build-up.</strong><canva-inline-text data-template-id="canva-inline-text-200" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"> a pool in one enclosure showed algae growth due to poor maintenance.</canva-inline-text></p></div>
+          <div class="finding issue canva-container" data-html-import-id="html-import-225" data-template-id="div-201" style="background: rgb(244, 230, 223);"><h4 data-html-import-id="html-import-226" data-template-id="h4-202" class="canva-text" style="color: rgb(181, 80, 47); font-family: Inter; font-weight: 700; font-size: 16px;"><span class="tag tag-issue canva-text" data-html-import-id="html-import-227" data-template-id="span-203" style="background: rgb(244, 230, 223); color: rgb(181, 80, 47); font-weight: 600; font-size: 12px;">Welfare flag</span></h4><p data-html-import-id="html-import-228" data-template-id="p-204" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"><strong data-html-import-id="html-import-229" data-template-id="strong-205" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;">Signs of stress.</strong><canva-inline-text data-template-id="canva-inline-text-206" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"> Some bears showed restlessness, panting, inactivity and </canva-inline-text><em data-html-import-id="html-import-230" data-template-id="em-207" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;">pacing</em><canva-inline-text data-template-id="canva-inline-text-208" class="canva-text" style="color: rgb(76, 93, 82); font-size: 14px;"> — a recognised stereotypic indicator of stress or under-stimulation.</canva-inline-text></p></div>
+        </div>
+      </div>
+      <div data-html-import-id="html-import-231">
+        <div class="photo-slot canva-container" style="min-height: 170px; margin-bottom: 1.1rem; background: rgba(232, 163, 61, 0.06); color: rgb(76, 93, 82);" data-html-import-id="html-import-232" data-template-id="div-209">
+          <span class="crescent" data-html-import-id="html-import-233">
+            <svg width="30" height="30" viewBox="0 0 24 24">
+              <circle cx="6" cy="6" r="3.5" fill="#E8A33D"/><circle cx="18" cy="6" r="3.5" fill="#E8A33D"/><circle cx="12" cy="13" r="8.5" fill="#E8A33D"/><circle cx="12" cy="15" r="4" fill="#F4B860"/>
+            </svg>
+          </span>
+          <div class="ps-label canva-container" data-html-import-id="html-import-236" data-template-id="div-210" style="color: rgb(31, 77, 56); font-weight: 600; font-size: 15px;">Add photo: enrichment item</div>
+          <div class="ps-note canva-container" data-html-import-id="html-import-237" data-template-id="div-211" style="color: rgb(76, 93, 82); font-size: 12px;">e.g. climbing structure, log, platform</div>
+        </div>
+        <div class="photo-slot canva-container" style="min-height: 170px; background: rgba(232, 163, 61, 0.06); color: rgb(76, 93, 82);" data-html-import-id="html-import-238" data-template-id="div-212">
+          <span class="crescent" data-html-import-id="html-import-239">
+            <svg width="30" height="30" viewBox="0 0 24 24">
+              <circle cx="6" cy="6" r="3.5" fill="#E8A33D"/><circle cx="18" cy="6" r="3.5" fill="#E8A33D"/><circle cx="12" cy="13" r="8.5" fill="#E8A33D"/><circle cx="12" cy="15" r="4" fill="#F4B860"/>
+            </svg>
+          </span>
+          <div class="ps-label canva-container" data-html-import-id="html-import-242" data-template-id="div-213" style="color: rgb(31, 77, 56); font-weight: 600; font-size: 15px;">Add photo: water / pool condition</div>
+          <div class="ps-note canva-container" data-html-import-id="html-import-243" data-template-id="div-214" style="color: rgb(76, 93, 82); font-size: 12px;">shows the algae / water issue</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note canva-container" style="background: rgb(244, 230, 223); color: rgb(181, 80, 47); font-size: 14px;" data-html-import-id="html-import-244" data-template-id="div-215"><b data-html-import-id="html-import-245" data-template-id="b-216" class="canva-text" style="color: rgb(14, 31, 24);">The headline issue:</b><canva-inline-text data-template-id="canva-inline-text-217" class="canva-text" style="color: rgb(181, 80, 47); font-size: 14px;"> for a tropical, heat-sensitive species, the lack of clean water is the single most urgent welfare concern at MWC — and the pacing behaviour suggests current enrichment, though varied, isn't fully meeting the bears' needs.</canva-inline-text></div>
+  </div>
+</section>
+
+<section class="page" id="benchmark" data-html-import-id="html-import-246">
+  <div class="wrap" data-html-import-id="html-import-247">
+    <div class="page-head" data-html-import-id="html-import-248">
+      <p class="eyebrow canva-text" data-html-import-id="html-import-249" data-template-id="p-218" style="color: rgb(232, 163, 61); font-family: Inter; font-weight: 600; font-size: 12px;">Comparison</p>
+      <h2 data-html-import-id="html-import-250" data-template-id="h2-219" class="canva-text" style="color: rgb(22, 36, 29); font-family: Fraunces; font-weight: 600; font-size: 40px;">The Benchmark — BSBCC, Sepilok</h2>
+      <p class="lead canva-text" data-html-import-id="html-import-251" data-template-id="p-220" style="color: rgb(76, 93, 82); font-size: 17px;">The Bornean Sun Bear Conservation Centre is the gold standard for this exact species, in the same country.</p>
+    </div>
+    <div class="feature" data-html-import-id="html-import-252">
+      <div class="prose" data-html-import-id="html-import-253">
+        <p data-html-import-id="html-import-254" data-template-id="p-221" class="canva-text" style="color: rgb(76, 93, 82);"><canva-inline-text data-template-id="canva-inline-text-222" class="canva-text" style="color: rgb(76, 93, 82);">The </canva-inline-text><strong data-html-import-id="html-import-255" data-template-id="strong-223" class="canva-text" style="color: rgb(22, 36, 29);">Bornean Sun Bear Conservation Centre (BSBCC)</strong><canva-inline-text data-template-id="canva-inline-text-224" class="canva-text" style="color: rgb(76, 93, 82);"> in Sepilok, Sabah, is the only sun bear conservation centre in the world, dedicated to the rescue, rehabilitation and release of ex-captive sun bears. Because it sits under the same Malaysian zoo standards as Matang, it is a fair and powerful point of comparison.</canva-inline-text></p>
+        <p data-html-import-id="html-import-256" data-template-id="p-225" class="canva-text" style="color: rgb(76, 93, 82);"><canva-inline-text data-template-id="canva-inline-text-226" class="canva-text" style="color: rgb(76, 93, 82);">BSBCC's design philosophy is the opposite of artificial huts. It provides the </canva-inline-text><strong data-html-import-id="html-import-257" data-template-id="strong-227" class="canva-text" style="color: rgb(22, 36, 29);">largest forest enclosures of any sun bear centre</strong><canva-inline-text data-template-id="canva-inline-text-228" class="canva-text" style="color: rgb(76, 93, 82);"> — real rainforest the bears can climb, forage in, and nest in. Each den is built with </canva-inline-text><strong data-html-import-id="html-import-258" data-template-id="strong-229" class="canva-text" style="color: rgb(22, 36, 29);">elevated sleeping nests, feeder trays, water points, and fittings for enrichment</strong><canva-inline-text data-template-id="canva-inline-text-230" class="canva-text" style="color: rgb(76, 93, 82);"> such as logs, tyre swings and hammocks. Enrichment is a structured, daily programme designed to encourage climbing, foraging and nest-building.</canva-inline-text></p>
+        <p data-html-import-id="html-import-259" data-template-id="p-231" class="canva-text" style="color: rgb(76, 93, 82);">The contrast with MWC is instructive: where MWC bears face a clean-water shortage, every BSBCC den is designed with a water point; where MWC relies mostly on artificial shelters, BSBCC uses living forest.</p>
+        <p style="font-size: 13px; color: rgb(45, 106, 79);" data-html-import-id="html-import-260" data-template-id="p-232" class="canva-text"><a href="https://www.bsbcc.org.my/" target="_blank" rel="noopener" data-html-import-id="html-import-261" data-template-id="a-233" class="canva-link" style="color: rgb(45, 106, 79);">Source: bsbcc.org.my</a><canva-inline-text data-template-id="canva-inline-text-234" class="canva-text" style="color: rgb(45, 106, 79); font-size: 13px;"> · </canva-inline-text><a href="https://arkitrek.com/portfolio/bornean-sun-bear-conservation-centre-bear-house/" target="_blank" rel="noopener" data-html-import-id="html-import-262" data-template-id="a-235" class="canva-link" style="color: rgb(45, 106, 79);">Bear House design, Arkitrek</a></p>
+      </div>
+      <div data-html-import-id="html-import-263">
+        <div class="card canva-container" data-html-import-id="html-import-264" data-template-id="div-236" style="background: rgb(255, 255, 255);">
+          <h3 data-html-import-id="html-import-265" data-template-id="h3-237" class="canva-text" style="color: rgb(22, 36, 29); font-family: Fraunces; font-weight: 600; font-size: 19px;">What BSBCC does well</h3>
+          <ul class="prose" style="margin-top:.6rem" data-html-import-id="html-import-266">
+            <li data-html-import-id="html-import-267" data-template-id="li-238" class="canva-text" style="color: rgb(22, 36, 29);"><canva-inline-text data-template-id="canva-inline-text-239" class="canva-text" style="color: rgb(22, 36, 29);">Large </canva-inline-text><strong data-html-import-id="html-import-268" data-template-id="strong-240" class="canva-text" style="color: rgb(22, 36, 29);">natural forest</strong><canva-inline-text data-template-id="canva-inline-text-241" class="canva-text" style="color: rgb(22, 36, 29);"> enclosures</canva-inline-text></li>
+            <li data-html-import-id="html-import-269" data-template-id="li-242" class="canva-text" style="color: rgb(22, 36, 29);"><strong data-html-import-id="html-import-270" data-template-id="strong-243" class="canva-text" style="color: rgb(22, 36, 29);">Water point</strong><canva-inline-text data-template-id="canva-inline-text-244" class="canva-text" style="color: rgb(22, 36, 29);"> in every den</canva-inline-text></li>
+            <li data-html-import-id="html-import-271" data-template-id="li-245" class="canva-text" style="color: rgb(22, 36, 29);">Elevated nests for off-ground rest</li>
+            <li data-html-import-id="html-import-272" data-template-id="li-246" class="canva-text" style="color: rgb(22, 36, 29);">Fittings for rotating enrichment</li>
+            <li data-html-import-id="html-import-273" data-template-id="li-247" class="canva-text" style="color: rgb(22, 36, 29);">Structured foraging &amp; climbing programme</li>
+            <li data-html-import-id="html-import-274" data-template-id="li-248" class="canva-text" style="color: rgb(22, 36, 29);">Hygiene built into the design</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="findings" data-html-import-id="html-import-275">
+  <div class="wrap" data-html-import-id="html-import-276">
+    <div class="page-head" data-html-import-id="html-import-277">
+      <p class="eyebrow canva-text" data-html-import-id="html-import-278" data-template-id="p-249" style="color: rgb(232, 163, 61); font-family: Inter; font-weight: 600; font-size: 12px;">Assessment &amp; recommendations</p>
+      <h2 data-html-import-id="html-import-279" data-template-id="h2-250" class="canva-text" style="color: rgb(22, 36, 29); font-family: Fraunces; font-weight: 600; font-size: 40px;">Findings &amp; Recommendations</h2>
+      <p class="lead canva-text" data-html-import-id="html-import-280" data-template-id="p-251" style="color: rgb(76, 93, 82); font-size: 17px;">How MWC measures up — and practical, standards-based changes for the Matang Wildlife Centre Management.</p>
+    </div>
+
+    <h3 style="font-size: 21px; margin-bottom: 0.6rem; color: rgb(22, 36, 29); font-family: Fraunces; font-weight: 600;" data-html-import-id="html-import-281" data-template-id="h3-252" class="canva-text">MWC vs BSBCC at a glance</h3>
+    <table class="cmp canva-table" data-html-import-id="html-import-282" data-template-id="table-253" style="background: rgb(255, 255, 255); font-size: 15px;">
+      <thead data-html-import-id="html-import-283"><tr data-html-import-id="html-import-284"><th data-html-import-id="html-import-285" data-template-id="th-254" class="canva-text" style="background: rgb(14, 31, 24); color: rgb(234, 241, 234); font-family: Inter; font-weight: 600; font-size: 13px;">Aspect</th><th data-html-import-id="html-import-286" data-template-id="th-255" class="canva-text" style="background: rgb(22, 56, 40); color: rgb(234, 241, 234); font-family: Inter; font-weight: 600; font-size: 13px;">Matang Wildlife Centre</th><th data-html-import-id="html-import-287" data-template-id="th-256" class="canva-text" style="background: rgb(22, 56, 40); color: rgb(234, 241, 234); font-family: Inter; font-weight: 600; font-size: 13px;">BSBCC, Sepilok</th></tr></thead>
+      <tbody data-html-import-id="html-import-288">
+        <tr data-html-import-id="html-import-289"><td data-html-import-id="html-import-290" data-template-id="td-257" class="canva-text" style="color: rgb(22, 36, 29); font-weight: 600;">Enclosure character</td><td class="mwc canva-text" data-html-import-id="html-import-291" data-template-id="td-258" style="color: rgb(181, 80, 47);">Mostly artificial huts; one natural</td><td class="bsbcc canva-text" data-html-import-id="html-import-292" data-template-id="td-259" style="color: rgb(45, 106, 79);">Large natural forest enclosures</td></tr>
+        <tr data-html-import-id="html-import-293" data-template-id="tr-260" style="background: rgb(250, 252, 248);"><td data-html-import-id="html-import-294" data-template-id="td-261" class="canva-text" style="color: rgb(22, 36, 29); font-weight: 600;">Clean water</td><td class="mwc canva-text" data-html-import-id="html-import-295" data-template-id="td-262" style="color: rgb(181, 80, 47);">Lacking; one enclosure had none</td><td class="bsbcc canva-text" data-html-import-id="html-import-296" data-template-id="td-263" style="color: rgb(45, 106, 79);">Water point in every den</td></tr>
+        <tr data-html-import-id="html-import-297"><td data-html-import-id="html-import-298" data-template-id="td-264" class="canva-text" style="color: rgb(22, 36, 29); font-weight: 600;">Pool hygiene</td><td class="mwc canva-text" data-html-import-id="html-import-299" data-template-id="td-265" style="color: rgb(181, 80, 47);">Algae build-up observed</td><td class="bsbcc canva-text" data-html-import-id="html-import-300" data-template-id="td-266" style="color: rgb(45, 106, 79);">Hygiene built into design</td></tr>
+        <tr data-html-import-id="html-import-301" data-template-id="tr-267" style="background: rgb(250, 252, 248);"><td data-html-import-id="html-import-302" data-template-id="td-268" class="canva-text" style="color: rgb(22, 36, 29); font-weight: 600;">Shade / heat</td><td class="mwc canva-text" data-html-import-id="html-import-303" data-template-id="td-269" style="color: rgb(181, 80, 47);">Some enclosures over-exposed</td><td class="bsbcc canva-text" data-html-import-id="html-import-304" data-template-id="td-270" style="color: rgb(45, 106, 79);">Forest canopy shade</td></tr>
+        <tr data-html-import-id="html-import-305"><td data-html-import-id="html-import-306" data-template-id="td-271" class="canva-text" style="color: rgb(22, 36, 29); font-weight: 600;">Enenrichment</td><td class="mwc canva-text" data-html-import-id="html-import-307" data-template-id="td-272" style="color: rgb(181, 80, 47);">Good variety, but pacing seen</td><td class="bsbcc canva-text" data-html-import-id="html-import-308" data-template-id="td-273" style="color: rgb(45, 106, 79);">Structured daily programme</td></tr>
+        <tr data-html-import-id="html-import-309" data-template-id="tr-274" style="background: rgb(250, 252, 248);"><td data-html-import-id="html-import-310" data-template-id="td-275" class="canva-text" style="color: rgb(22, 36, 29); font-weight: 600;">Safety &amp; security</td><td class="bsbcc canva-text" data-html-import-id="html-import-311" data-template-id="td-276" style="color: rgb(45, 106, 79);">Strong — well secured</td><td class="bsbcc canva-text" data-html-import-id="html-import-312" data-template-id="td-277" style="color: rgb(45, 106, 79);">Strong</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note canva-container" data-html-import-id="html-import-313" data-template-id="div-278" style="background: rgb(234, 242, 236); color: rgb(22, 56, 40); font-size: 14px;"><b data-html-import-id="html-import-314" data-template-id="b-279" class="canva-text" style="color: rgb(14, 31, 24);">Against the standards.</b><canva-inline-text data-template-id="canva-inline-text-280" class="canva-text" style="color: rgb(22, 56, 40); font-size: 14px;"> Malaysia's </canva-inline-text><em data-html-import-id="html-import-315" data-template-id="em-281" class="canva-text" style="color: rgb(22, 56, 40);">Garis Panduan Standard Zoo Malaysia (Pengendalian Zoo)</em><canva-inline-text data-template-id="canva-inline-text-282" class="canva-text" style="color: rgb(22, 56, 40); font-size: 14px;"> and the </canva-inline-text><em data-html-import-id="html-import-316" data-template-id="em-283" class="canva-text" style="color: rgb(22, 56, 40);">Peraturan-peraturan Pemuliharaan Hidupan Liar (Pengendalian Zoo) 2012 &amp; Pindaan 2013</em><canva-inline-text data-template-id="canva-inline-text-284" class="canva-text" style="color: rgb(22, 56, 40); font-size: 14px;"> place animal welfare — adequate water, shelter, hygiene and species-appropriate enrichment — at the centre of zoo operation. An independent welfare investigation of Malaysian zoos similarly found that many enclosures lacked sufficient enrichment and showed poor drainage and algal growth. MWC's gaps fall squarely within these known, addressable shortfalls.</canva-inline-text></div>
+
+    <h3 style="font-size: 21px; margin: 2.4rem 0px 0.4rem; color: rgb(22, 36, 29); font-family: Fraunces; font-weight: 600;" data-html-import-id="html-import-317" data-template-id="h3-285" class="canva-text">Recommendations for MWC Management</h3>
+    <p style="color: rgb(76, 93, 82); margin-bottom: 0.8rem;" data-html-import-id="html-import-318" data-template-id="p-286" class="canva-text">Ordered by welfare priority. Each is grounded in the Malaysian zoo standards above.</p>
+
+    <div class="rec" data-html-import-id="html-import-319"><div class="rnum canva-container" data-html-import-id="html-import-320" data-template-id="div-287" style="color: rgb(232, 163, 61); font-family: Fraunces; font-weight: 600; font-size: 27px;">1</div><div data-html-import-id="html-import-321"><h4 data-html-import-id="html-import-322" data-template-id="h4-288" class="canva-text" style="color: rgb(22, 36, 29); font-size: 17px;">Provide clean water in every enclosure</h4><p data-html-import-id="html-import-323" data-template-id="p-289" class="canva-text" style="color: rgb(76, 93, 82); font-size: 15px;">Install permanent, maintained drinking and bathing water points in all sun bear enclosures, ensuring none is left without a source. For a heat-sensitive tropical species this is the most urgent fix.</p><span class="basis canva-text" data-html-import-id="html-import-324" data-template-id="span-290" style="background: rgb(234, 242, 236); color: rgb(45, 106, 79); font-weight: 600; font-size: 12px;">Basis: welfare &amp; basic provision under the Garis Panduan Standard Zoo</span></div></div>
+
+    <div class="rec" data-html-import-id="html-import-325"><div class="rnum canva-container" data-html-import-id="html-import-326" data-template-id="div-291" style="color: rgb(232, 163, 61); font-family: Fraunces; font-weight: 600; font-size: 27px;">2</div><div data-html-import-id="html-import-327"><h4 data-html-import-id="html-import-328" data-template-id="h4-292" class="canva-text" style="color: rgb(22, 36, 29); font-size: 17px;">Introduce a pool &amp; water maintenance schedule</h4><p data-html-import-id="html-import-329" data-template-id="p-293" class="canva-text" style="color: rgb(76, 93, 82); font-size: 15px;">Set a routine cleaning and drainage schedule to prevent algae build-up and keep pools safe and usable year-round.</p><span class="basis canva-text" data-html-import-id="html-import-330" data-template-id="span-294" style="background: rgb(234, 242, 236); color: rgb(45, 106, 79); font-weight: 600; font-size: 12px;">Basis: hygiene &amp; sanitation requirements (Pengendalian Zoo 2012 / 2013)</span></div></div>
+
+    <div class="rec" data-html-import-id="html-import-331"><div class="rnum canva-container" data-html-import-id="html-import-332" data-template-id="div-295" style="color: rgb(232, 163, 61); font-family: Fraunces; font-weight: 600; font-size: 27px;">3</div><div data-html-import-id="html-import-333"><h4 data-html-import-id="html-import-334" data-template-id="h4-296" class="canva-text" style="color: rgb(22, 36, 29); font-size: 17px;">Add shade &amp; weather protection</h4><p data-html-import-id="html-import-335" data-template-id="p-297" class="canva-text" style="color: rgb(76, 93, 82); font-size: 15px;">Plant natural canopy and add shade structures over exposed enclosures so every bear has a cool retreat from direct sun.</p><span class="basis canva-text" data-html-import-id="html-import-336" data-template-id="span-298" style="background: rgb(234, 242, 236); color: rgb(45, 106, 79); font-weight: 600; font-size: 12px;">Basis: shelter &amp; weather-protection standards</span></div></div>
+
+    <div class="rec" data-html-import-id="html-import-337"><div class="rnum canva-container" data-html-import-id="html-import-338" data-template-id="div-299" style="color: rgb(232, 163, 61); font-family: Fraunces; font-weight: 600; font-size: 27px;">4</div><div data-html-import-id="html-import-339"><h4 data-html-import-id="html-import-340" data-template-id="h4-300" class="canva-text" style="color: rgb(22, 36, 29); font-size: 17px;">Expand naturalistic &amp; rotational enrichment</h4><p data-html-import-id="html-import-341" data-template-id="p-301" class="canva-text" style="color: rgb(76, 93, 82); font-size: 15px;">Build on BSBCC's model — climbing structures, foraging puzzles, logs and hammocks, rotated regularly — to encourage species-typical behaviour and reduce the pacing observed.</p><span class="basis canva-text" data-html-import-id="html-import-342" data-template-id="span-302">Basis: species-appropriate enrichment for welfare</span></div></div>
+
+    <div class="rec" data-html-import-id="html-import-343"><div class="rnum canva-container" data-html-import-id="html-import-344" data-template-id="div-303">5</div><div data-html-import-id="html-import-345"><h4 data-html-import-id="html-import-346" data-template-id="h4-304" class="canva-text">Start a simple behavioural monitoring log</h4><p data-html-import-id="html-import-347" data-template-id="p-305" class="canva-text">Record stereotypic behaviour such as pacing over time, so keepers can measure whether enrichment changes are actually improving welfare.</p><span class="basis canva-text" data-html-import-id="html-import-348" data-template-id="span-306">Basis: ongoing welfare assessment &amp; management</span></div></div>
+
+    <div class="card canva-container" style="margin-top:2rem;background:var(--good-soft);border-color:#CBE0D1" data-html-import-id="html-import-349" data-template-id="div-307">
+      <h3 data-html-import-id="html-import-350" data-template-id="h3-308" class="canva-text">Conclusion</h3>
+      <p style="color:var(--ink-soft);margin-top:.4rem" data-html-import-id="html-import-351" data-template-id="p-309" class="canva-text">Matang Wildlife Centre houses its sun bears in secure, well-maintained enclosures — a genuine strength. The welfare gaps that remain, led by the clean-water shortage and signs of stress, are practical and affordable to close. Aligned with Malaysia's zoo standards and informed by BSBCC's best practice, the five recommendations above offer Matang a clear, realistic path to better sun bear welfare.</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="gallery" data-html-import-id="html-import-352">
+  <div class="wrap" data-html-import-id="html-import-353">
+    <div class="page-head" data-html-import-id="html-import-354">
+      <p class="eyebrow canva-text" data-html-import-id="html-import-355" data-template-id="p-310">Field documentation</p>
+      <h2 data-html-import-id="html-import-356" data-template-id="h2-311" class="canva-text">Gallery</h2>
+      <p class="lead canva-text" data-html-import-id="html-import-357" data-template-id="p-312">Photographs from our observation visit to Matang Wildlife Centre.</p>
+    </div>
+    <div class="gallery" data-html-import-id="html-import-358">
+      <div class="photo-slot canva-container" data-html-import-id="html-import-359" data-template-id="div-313">
+        <span class="crescent" data-html-import-id="html-import-360">
+          <svg width="30" height="30" viewBox="0 0 24 24">
+            <circle cx="6" cy="6" r="3.5" fill="#E8A33D"/><circle cx="18" cy="6" r="3.5" fill="#E8A33D"/><circle cx="12" cy="13" r="8.5" fill="#E8A33D"/><circle cx="12" cy="15" r="4" fill="#F4B860"/>
+          </svg>
+        </span>
+        <div class="ps-label canva-container" data-html-import-id="html-import-363" data-template-id="div-314">Enclosure — wide view</div>
+      </div>
+      <div class="photo-slot canva-container" data-html-import-id="html-import-364" data-template-id="div-315">
+        <span class="crescent" data-html-import-id="html-import-365">
+          <svg width="30" height="30" viewBox="0 0 24 24">
+            <circle cx="6" cy="6" r="3.5" fill="#E8A33D"/><circle cx="18" cy="6" r="3.5" fill="#E8A33D"/><circle cx="12" cy="13" r="8.5" fill="#E8A33D"/><circle cx="12" cy="15" r="4" fill="#F4B860"/>
+          </svg>
+        </span>
+        <div class="ps-label canva-container" data-html-import-id="html-import-368" data-template-id="div-316">Den / shelter</div>
+      </div>
+      <div class="photo-slot canva-container" data-html-import-id="html-import-369" data-template-id="div-317">
+        <span class="crescent" data-html-import-id="html-import-370">
+          <svg width="30" height="30" viewBox="0 0 24 24">
+            <circle cx="6" cy="6" r="3.5" fill="#E8A33D"/><circle cx="18" cy="6" r="3.5" fill="#E8A33D"/><circle cx="12" cy="13" r="8.5" fill="#E8A33D"/><circle cx="12" cy="15" r="4" fill="#F4B860"/>
+          </svg>
+        </span>
+        <div class="ps-label canva-container" data-html-import-id="html-import-373" data-template-id="div-318">Enrichment item</div>
+      </div>
+      <div class="photo-slot canva-container" data-html-import-id="html-import-374" data-template-id="div-319">
+        <span class="crescent" data-html-import-id="html-import-375">
+          <svg width="30" height="30" viewBox="0 0 24 24">
+            <circle cx="6" cy="6" r="3.5" fill="#E8A33D"/><circle cx="18" cy="6" r="3.5" fill="#E8A33D"/><circle cx="12" cy="13" r="8.5" fill="#E8A33D"/><circle cx="12" cy="15" r="4" fill="#F4B860"/>
+          </svg>
+        </span>
+        <div class="ps-label canva-container" data-html-import-id="html-import-378" data-template-id="div-320">Water / pool</div>
+      </div>
+      <div class="photo-slot canva-container" data-html-import-id="html-import-379" data-template-id="div-321">
+        <span class="crescent" data-html-import-id="html-import-380">
+          <svg width="30" height="30" viewBox="0 0 24 24">
+            <circle cx="6" cy="6" r="3.5" fill="#E8A33D"/><circle cx="18" cy="6" r="3.5" fill="#E8A33D"/><circle cx="12" cy="13" r="8.5" fill="#E8A33D"/><circle cx="12" cy="15" r="4" fill="#F4B860"/>
+          </svg>
+        </span>
+        <div class="ps-label canva-container" data-html-import-id="html-import-383" data-template-id="div-322">Sun bear — individual</div>
+      </div>
+      <div class="photo-slot canva-container" data-html-import-id="html-import-384" data-template-id="div-323">
+        <span class="crescent" data-html-import-id="html-import-385">
+          <svg width="30" height="30" viewBox="0 0 24 24">
+            <circle cx="6" cy="6" r="3.5" fill="#E8A33D"/><circle cx="18" cy="6" r="3.5" fill="#E8A33D"/><circle cx="12" cy="13" r="8.5" fill="#E8A33D"/><circle cx="12" cy="15" r="4" fill="#F4B860"/>
+          </svg>
+        </span>
+        <div class="ps-label canva-container" data-html-import-id="html-import-388" data-template-id="div-324">Safety / barriers</div>
+      </div>
+    </div>
+    <div class="note canva-container" data-html-import-id="html-import-389" data-template-id="div-325"><b data-html-import-id="html-import-390" data-template-id="b-326" class="canva-text">Photo tip for the copyright mark:</b><canva-inline-text data-template-id="canva-inline-text-327" class="canva-text"> use your group's own photos wherever possible. If you add any image you didn't take, credit the source with a link on this page.</canva-inline-text></div>
+  </div>
+</section>
+
+<section class="page" id="references" data-html-import-id="html-import-391">
+  <div class="wrap" data-html-import-id="html-import-392">
+    <div class="page-head" data-html-import-id="html-import-393">
+      <p class="eyebrow canva-text" data-html-import-id="html-import-394" data-template-id="p-328">Sources</p>
+      <h2 data-html-import-id="html-import-395" data-template-id="h2-329" class="canva-text">References</h2>
+      <p class="lead canva-text" data-html-import-id="html-import-396" data-template-id="p-330">Standards, regulations and sources used in this study.</p>
+    </div>
+    <ul class="reflist" data-html-import-id="html-import-397">
+      <li data-html-import-id="html-import-398" data-template-id="li-331" class="canva-text"><b data-html-import-id="html-import-399" data-template-id="b-332" class="canva-text">Garis Panduan Standard Zoo Malaysia (Pengendalian Zoo).</b><canva-inline-text data-template-id="canva-inline-text-333" class="canva-text"> Jabatan Perlindungan Hidupan Liar dan Taman Negara (PERHILITAN). </canva-inline-text><a href="https://wildlife.gov.my/images/document/penerbitan/GARISPANDUAN/STANDARD%20ZOO/GARIS_PANDUAN_STANDARD_ZOO_MALAYSIA_(PENGENDALIAN_ZOO).pdf" target="_blank" rel="noopener" data-html-import-id="html-import-400" data-template-id="a-334" class="canva-link">View document</a></li>
+      <li data-html-import-id="html-import-401" data-template-id="li-335" class="canva-text"><b data-html-import-id="html-import-402" data-template-id="b-336" class="canva-text">Peraturan-peraturan Pemuliharaan Hidupan Liar (Pengendalian Zoo) 2012.</b><canva-inline-text data-template-id="canva-inline-text-337" class="canva-text"> Jabatan PERHILITAN, Malaysia.</canva-inline-text></li>
+      <li data-html-import-id="html-import-403" data-template-id="li-338" class="canva-text"><b data-html-import-id="html-import-404" data-template-id="b-339" class="canva-text">Peraturan-peraturan Pemuliharaan Hidupan Liar (Pengendalian Zoo) (Pindaan) 2013.</b><canva-inline-text data-template-id="canva-inline-text-340" class="canva-text"> Jabatan PERHILITAN, Malaysia.</canva-inline-text></li>
+      <li data-html-import-id="html-import-405" data-template-id="li-341" class="canva-text"><b data-html-import-id="html-import-406" data-template-id="b-342" class="canva-text">Bornean Sun Bear Conservation Centre (BSBCC).</b><canva-inline-text data-template-id="canva-inline-text-343" class="canva-text"> Sepilok, Sabah. </canva-inline-text><a href="https://www.bsbcc.org.my/" target="_blank" rel="noopener" data-html-import-id="html-import-407" data-template-id="a-344" class="canva-link">www.bsbcc.org.my</a></li>
+      <li data-html-import-id="html-import-408" data-template-id="li-345" class="canva-text"><b data-html-import-id="html-import-409" data-template-id="b-346" class="canva-text">Arkitrek.</b><canva-inline-text data-template-id="canva-inline-text-347" class="canva-text"> Bornean Sun Bear Conservation Centre — Bear House design. </canva-inline-text><a href="https://arkitrek.com/portfolio/bornean-sun-bear-conservation-centre-bear-house/" target="_blank" rel="noopener" data-html-import-id="html-import-410" data-template-id="a-348" class="canva-link">arkitrek.com</a></li>
+      <li data-html-import-id="html-import-411" data-template-id="li-349" class="canva-text"><b data-html-import-id="html-import-412" data-template-id="b-350" class="canva-text">Corrigan, A. &amp; Cook, N. (2009).</b><canva-inline-text data-template-id="canva-inline-text-351" class="canva-text"> An Investigation into the Welfare Standards at Zoos in Peninsular Malaysia. Animal Concerns Research and Education Society (ACRES): Singapore.</canva-inline-text></li>
+      <li data-html-import-id="html-import-413" data-template-id="li-352" class="canva-text"><b data-html-import-id="html-import-414" data-template-id="b-353" class="canva-text">Wildlife Conservation Act 2010 [Act 716].</b><canva-inline-text data-template-id="canva-inline-text-354" class="canva-text"> Government of Malaysia.</canva-inline-text></li>
+    </ul>
+    <div class="note canva-container" data-html-import-id="html-import-415" data-template-id="div-355"><b data-html-import-id="html-import-416" data-template-id="b-356" class="canva-text">Note:</b><canva-inline-text data-template-id="canva-inline-text-357" class="canva-text"> all written content on this site is the group's own work. Replace bracketed placeholders (group members, photos) before final submission, and keep every external image credited with a link.</canva-inline-text></div>
+  </div>
+</section>
+
+</main>
+
+<footer data-html-import-id="html-import-417" data-template-id="footer-358" class="canva-footer">
+  <div class="foot-inner" data-html-import-id="html-import-418">
+    <div data-html-import-id="html-import-419">
+      <b data-html-import-id="html-import-420" data-template-id="b-359" class="canva-text">Sun Bear · Matang Wildlife Centre</b>
+      <small data-html-import-id="html-import-421" data-template-id="small-360" class="canva-text">STH3033 Captive Animal Management
+Faculty of Resource Science &amp; Technology, UNIMAS</small>
+    </div>
+    <div data-html-import-id="html-import-423">
+      <small data-html-import-id="html-import-424" data-template-id="small-361" class="canva-text">Focus: enclosure design &amp; physical enrichment
+An e-portfolio group project</small>
+    </div>
+  </div>
+</footer>
+
+<script data-html-import-id="html-import-426">
+  function go(id){
+    document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+    var el=document.getElementById(id);
+    if(el){el.classList.add('active')}
+    document.querySelectorAll('.navlink').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-t')===id);
+    });
+    document.getElementById('menu').classList.remove('open');
+    window.scrollTo({top:0,behavior:'auto'});
+  }
+  // initialise active state on first load
+  go('home');
+</script>
+
+
+<script src="/_sdk/editing_sdk.js"></script><script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a09bbdd4e9ee7082',t:'MTc4MTEyOTc5Nw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
